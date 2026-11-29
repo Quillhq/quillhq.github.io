@@ -379,7 +379,8 @@ const TEAM = {
        ["Apr 2024 – Apr 2025","Senior Gameplay Engineer · Super League",["Led engineering for Olympic World and Google's Be Internet Awesome","Kept live services stable through high-traffic events"]],
        ["Jun 2023 – Apr 2024","Lead Gameplay Engineer · Suit Up Games",["Built core systems, event systems and live-ops tools","Improved QA and deployment processes"]],
        ["Jul 2022 – Apr 2023","Lead Gameplay Engineer · Dubit",["Led Roblox development for branded experiences including NASCAR"]],
-       ["Dec 2020 – Jun 2022","Senior Gameplay Engineer · Gamefam",["Built gameplay systems and monetization for high-traffic Roblox titles","Delivered live events and large-scale experiences"]]
+       ["Dec 2020 – Jun 2022","Senior Gameplay Engineer · Gamefam",["Built gameplay systems and monetization for high-traffic Roblox titles","Delivered live events and large-scale experiences"]],
+       ["2018 – 2020","Senior Gameplay Engineer · Cloudcade",["Team lead during production of Shop Heroes, a crafting and shop-management RPG on web, iOS, Android and Steam","Led the team through live-ops after launch, shipping events and content updates"]]
      ],
      edu:[["MS Computer Science","LUMS"],["BS Computer Science","FAST-NU"]],
      email:"jibranali1994@gmail.com",linkedin:"https://www.linkedin.com/in/jibranali1994/"},
@@ -497,6 +498,10 @@ const P = [
    desc:"A team-based first-person shooter with planes, tanks and armored vehicles.",
    features:["Large weapon arsenal","Aircraft and armored vehicles","Classes and customization"],
    work:["Core shooting mechanics and weapon systems","Planes, tanks and vehicle mechanics","Console controls"]},
+  {id:"shopheroes",name:"Shop Heroes",who:["j"],plat:"mobile",tag:"Cloudcade",grad:["#4a2a12","#ffb547"],
+   desc:"An award-winning crafting and shop-management RPG by Cloudcade. Players run a fantasy item shop, craft gear, send heroes on quests and team up with other shopkeepers in cities, playable across web, iOS, Android and Steam.",
+   features:["Crafting and shop management","Hero quests for rare materials","Player cities and guild play","Cross-platform progress"],
+   work:["Jibran: team lead during production","Jibran: led live-ops after launch, shipping events and content updates"]},
   {id:"nascar",name:"NASCAR on Roblox",who:["j"],plat:"roblox",tag:"NASCAR",grad:["#1d2a4a","#ffb547"],
    desc:"A branded NASCAR racing experience delivered at Dubit.",features:["Branded racing experience"],work:["Jibran: led Roblox development and the cross-functional team"]},
   {id:"geno",name:"Genopets",img:"img/genopets.webp",who:["s"],plat:"mobile",url:"https://play.google.com/store/apps/details?id=me.genopets.mobile",store:"Google Play",
@@ -596,7 +601,7 @@ $("#contactGrid").addEventListener("click",e=>{
 });
 
 // studios marquee
-const STUDIOS = [["Google",1],["Gamefam",0],["Olympics",1],["Super League",0],["Premier League",1],["Dubit",0],["NASCAR",1],["Suit Up Games",0],["Sonic the Hedgehog",1],["Sawhorse Productions",0],["Littlest Pet Shop",1],["Karta",0],["NCT 127",1],["Denis Entertainment",0],["The Chainsmokers",1],["Tintash",0],["Lion Studios",1],["DoBig Studios",0],["Boss Studios",0],["Kuzu Gaming",0]];
+const STUDIOS = [["Google",1],["Gamefam",0],["Olympics",1],["Super League",0],["Premier League",1],["Dubit",0],["NASCAR",1],["Suit Up Games",0],["Sonic the Hedgehog",1],["Sawhorse Productions",0],["Littlest Pet Shop",1],["Karta",0],["NCT 127",1],["Denis Entertainment",0],["The Chainsmokers",1],["Tintash",0],["Cloudcade",0],["Lion Studios",1],["DoBig Studios",0],["Boss Studios",0],["Kuzu Gaming",0]];
 const row = STUDIOS.map(s=>`<span class="${s[1]?"brand":""}">${esc(s[0])}</span>`).join("");
 $("#marquee").innerHTML = row + row.replace(/<span/g,'<span aria-hidden="true"');
 
