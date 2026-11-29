@@ -376,10 +376,10 @@ const TEAM = {
      jobs:[
        ["Jan 2026 – Present","Lead Gameplay Engineer · Denis Entertainment",["Led Greedy Growers: 73K peak CCU, 100M+ visits, 97% rating within four months","Contributed to 100 Waves Later: 55M+ visits, 98% rating","Set the technical roadmap and shortened release cycles","Architected core gameplay, live-ops tooling and analytics pipelines"]],
        ["Apr 2025 – Dec 2025","Senior Gameplay Engineer · Sawhorse Productions",["Led a live multiplayer Roblox experience, owning technical direction and delivery","Built gameplay systems, live-ops tooling and analytics"]],
-       ["Apr 2024 – Apr 2025","Senior Gameplay Engineer · Super League",["Led engineering for Olympic World and Google's Be Internet Awesome","Kept live services stable through high-traffic events"]],
+       ["Apr 2024 – Apr 2025","Senior Gameplay Engineer · Super League",["Led engineering for Olympic World, Google's Be Internet Awesome and Dave & Buster's World","Kept live services stable through high-traffic events"]],
        ["Jun 2023 – Apr 2024","Lead Gameplay Engineer · Suit Up Games",["Built core systems, event systems and live-ops tools","Improved QA and deployment processes"]],
-       ["Jul 2022 – Apr 2023","Lead Gameplay Engineer · Dubit",["Led Roblox development for branded experiences including NASCAR"]],
-       ["Dec 2020 – Jun 2022","Senior Gameplay Engineer · Gamefam",["Built gameplay systems and monetization for high-traffic Roblox titles","Delivered live events and large-scale experiences"]],
+       ["Jul 2022 – Apr 2023","Lead Gameplay Engineer · Dubit",["Led Roblox development for branded experiences including NASCAR Tycoon"]],
+       ["Dec 2020 – Jun 2022","Senior Gameplay Engineer · Gamefam",["Built gameplay systems and monetization for Festival Tycoon, Strawberry Shortcake RP and He-Man Combat Simulator","Delivered live events including the 24kGoldn Concert Experience"]],
        ["2018 – 2020","Senior Gameplay Engineer · Cloudcade",["Team lead during production of Shop Heroes, a crafting and shop-management RPG on web, iOS, Android and Steam","Led the team through live-ops after launch, shipping events and content updates"]]
      ],
      edu:[["MS Computer Science","LUMS"],["BS Computer Science","FAST-NU"]],
@@ -502,8 +502,35 @@ const P = [
    desc:"An award-winning crafting and shop-management RPG by Cloudcade. Players run a fantasy item shop, craft gear, send heroes on quests and team up with other shopkeepers in cities, playable across web, iOS, Android and Steam.",
    features:["Crafting and shop management","Hero quests for rare materials","Player cities and guild play","Cross-platform progress"],
    work:["Team lead during production","Led live-ops after launch, shipping events and content updates"]},
-  {id:"nascar",name:"NASCAR on Roblox",who:["j"],plat:"roblox",tag:"NASCAR",grad:["#1d2a4a","#ffb547"],
-   desc:"A branded NASCAR racing experience delivered at Dubit.",features:["Branded racing experience"],work:["Led Roblox development and the cross-functional team"]},
+  {id:"nascar",name:"NASCAR Tycoon",img:"img/nascar-tycoon.webp",who:["j"],plat:"roblox",tag:"NASCAR",url:RBX(12734143030),
+   kpis:[["8.2M+","visits"],["89%","rating"]],
+   desc:"The official NASCAR tycoon on Roblox. Players build a racing empire, earn NASCASH, and build, race and customize their own team and cars.",
+   features:["Tycoon building and upgrades","Racing team and car customization","Rebirths with exclusive rewards"],
+   work:["Led Roblox development and the cross-functional team at Dubit"]},
+  {id:"dnb",name:"Dave & Buster's World",img:"img/dave-busters.webp",who:["j"],plat:"roblox",tag:"Dave & Buster's",url:RBX(11434430883),
+   kpis:[["6.8M+","visits"],["90%","rating"]],
+   desc:"The official Dave & Buster's world on Roblox, with arcade mini-games, a lobby to jump between them and branded rewards.",
+   features:["Arcade mini-games","Quick-play lobby","Branded menu and rewards"],
+   work:["Engineering leadership and live-service support at Super League"]},
+  {id:"festival",name:"Festival Tycoon",img:"img/festival-tycoon.webp",who:["j"],plat:"roblox",tag:"The Chainsmokers",url:RBX(9648883891),
+   kpis:[["37M+","visits"],["89%","rating"]],
+   desc:"The Chainsmokers' Festival Tycoon: build your own music festival, explore the islands, build a roller coaster and complete quests.",
+   features:["Festival building tycoon","Island exploration and quests","Free avatar item rewards"],
+   work:["Gameplay systems and monetization at Gamefam"]},
+  {id:"goldn",name:"24kGoldn Concert Experience",img:"img/24kgoldn.webp",who:["j"],plat:"event",tag:"Live concert",url:RBX(8967359816),
+   kpis:[["23M+","visits"]],
+   desc:"A live virtual concert by 24kGoldn on Roblox, with a collectible golden microphone hunt that rewards exclusive avatar items.",
+   features:["Live virtual concert","Collectible hunt","Exclusive avatar rewards"],
+   work:["Live event delivery at Gamefam"]},
+  {id:"shortcake",name:"Strawberry Shortcake RP",img:"img/strawberry-shortcake.webp",who:["j"],plat:"roblox",url:RBX(7018252737),
+   kpis:[["6.6M+","visits"]],
+   desc:"Strawberry Shortcake roleplay in Big Apple City: buy a house, bake for friends and the town, and hang out.",
+   features:["Roleplay city","Baking gameplay","Housing"],
+   work:["Gameplay systems at Gamefam"]},
+  {id:"heman",name:"He-Man Combat Simulator",img:"img/he-man.webp",who:["j"],plat:"roblox",url:RBX(12396541791),
+   desc:"Battle alongside iconic Masters of the Universe characters, defeat enemies and power up in this He-Man combat simulator.",
+   features:["Combat simulator","Iconic Masters of the Universe characters","Pets and codes"],
+   work:["Gameplay systems at Gamefam"]},
   {id:"geno",name:"Genopets",img:"img/genopets.webp",who:["s"],plat:"mobile",url:"https://play.google.com/store/apps/details?id=me.genopets.mobile",store:"Google Play",
    desc:"A move-to-earn mobile game that mixes Tamagotchi-style nurturing with evolving and battling.",
    features:["Steps earn energy","Pet evolution and battles"],work:["Procedural island generation that evolves with progression","Cloud pipeline for NFT media at mint time"]},
@@ -591,7 +618,7 @@ $("#contactGrid").addEventListener("click",e=>{
 });
 
 // studios marquee
-const STUDIOS = [["Google",1],["Gamefam",0],["Olympics",1],["Super League",0],["Premier League",1],["Dubit",0],["NASCAR",1],["Suit Up Games",0],["Sonic the Hedgehog",1],["Sawhorse Productions",0],["Littlest Pet Shop",1],["Karta",0],["NCT 127",1],["Denis Entertainment",0],["The Chainsmokers",1],["Tintash",0],["Cloudcade",0],["Lion Studios",1],["DoBig Studios",0],["Boss Studios",0],["Kuzu Gaming",0]];
+const STUDIOS = [["Google",1],["Gamefam",0],["Olympics",1],["Super League",0],["Premier League",1],["Dubit",0],["NASCAR",1],["Suit Up Games",0],["Sonic the Hedgehog",1],["Sawhorse Productions",0],["Littlest Pet Shop",1],["Karta",0],["NCT 127",1],["Denis Entertainment",0],["The Chainsmokers",1],["Tintash",0],["Cloudcade",0],["Lion Studios",1],["Dave & Buster's",1],["Strawberry Shortcake",1],["24kGoldn",1],["He-Man",1],["DoBig Studios",0],["Boss Studios",0],["Kuzu Gaming",0]];
 const row = STUDIOS.map(s=>`<span class="${s[1]?"brand":""}">${esc(s[0])}</span>`).join("");
 $("#marquee").innerHTML = row + row.replace(/<span/g,'<span aria-hidden="true"');
 
