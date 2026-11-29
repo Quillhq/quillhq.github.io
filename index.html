@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lagless Studio</title>
+<meta property="og:title" content="Lagless Studio">
+<meta property="og:description" content="Three senior Roblox gameplay engineers behind games with 3.6B+ combined visits.">
+<meta property="og:image" content="img/greedy-growers.webp">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lagless Studio: three senior Roblox gameplay engineers behind games with 3.6B+ combined visits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: live-ops console. Hero = frame-time profiler, then games, team, studios, contact. Single dark look by choice. */
+:root{
+  --bg:#0b0e13; --surface:#121720; --surface-2:#181f2b; --line:#232c3a; --fg:#e9edf3; --muted:#8a95a8; --dim:#5d6779;
+  --signal:#ffb547; --ok:#4fe0a2; --warn:#ff6b5b;
+  --c-j:#ffb547; --c-s:#5cc8ff; --c-t:#ff7aa2;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --r:14px; --wrap:1180px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+img{max-width:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--signal)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:6px}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:17px;letter-spacing:.02em}
+.logo svg{flex:none}
+.navlinks{display:flex;gap:4px;align-items:center}
+.navlinks a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px}
+.navlinks a:hover{color:var(--fg);background:var(--surface)}
+.navlinks a.cta{color:var(--bg);background:var(--signal)}
+.navlinks a.cta:hover{color:var(--bg);background:#ffc56e}
+@media (max-width:720px){.navlinks a:not(.cta){display:none}}
+
+/* hero */
+.hero{padding-block:72px 56px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(36px,5.6vw,68px);font-weight:800;margin-top:20px}
+.hero h1 .hl{color:var(--signal)}
+.hero .lede{color:var(--muted);font-size:clamp(16px,1.6vw,19px);max-width:56ch;margin-top:22px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font-family:var(--f-body)}
+.btn:hover{border-color:var(--dim)}
+.btn.primary{background:var(--signal);border-color:var(--signal);color:#1a1206}
+.btn.primary:hover{background:#ffc56e}
+.trio{display:flex;align-items:center;gap:12px;margin-top:34px;color:var(--muted);font-size:14px}
+.trio .faces{display:flex}
+.face{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:13px;color:#11141a;border:2px solid var(--bg)}
+.trio .face+.face{margin-left:-10px}
+
+/* profiler panel */
+.profiler{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px;box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
+.prof-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-mono);font-size:12px;color:var(--muted);gap:8px;flex-wrap:wrap}
+.prof-head .live{display:flex;align-items:center;gap:6px;color:var(--ok)}
+.prof-head .live i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+#frames{width:100%;height:190px;display:block;margin-top:12px}
+.prof-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.prof-stats div{background:var(--surface-2);border-radius:10px;padding:10px 12px;min-width:0}
+.prof-stats b{display:block;font-family:var(--f-mono);font-size:18px;font-variant-numeric:tabular-nums}
+.prof-stats span{font-size:11px;color:var(--muted);font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+
+/* stat band */
+.band{border-block:1px solid var(--line);background:var(--surface)}
+.band .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-block:28px;gap:20px}
+.stat b{display:block;font-family:var(--f-display);font-size:clamp(28px,3.4vw,42px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:14px}
+@media (max-width:820px){.band .wrap{grid-template-columns:repeat(2,1fr)}}
+
+section{padding-block:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head h2{font-size:clamp(28px,3.6vw,44px);font-weight:700;margin-top:14px;max-width:20ch}
+.sec-head p{color:var(--muted);max-width:46ch}
+
+/* featured */
+.featured{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.feat{grid-column:span 2;position:relative;border-radius:var(--r);overflow:hidden;background:var(--surface);border:1px solid var(--line);text-align:left;cursor:pointer;padding:0;color:inherit;font:inherit;display:flex;flex-direction:column}
+.feat.big{grid-column:span 3}
+.feat .shot{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;background:var(--surface-2);transition:transform .5s ease}
+.feat:hover .shot{transform:scale(1.04)}
+.feat .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.feat h3{font-size:18px;font-weight:700}
+.feat .meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-family:var(--f-mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.feat .meta b{color:var(--fg);font-weight:600}
+.feat .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-family:var(--f-mono);font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.chip.j{color:var(--c-j)}.chip.s{color:var(--c-s)}.chip.t{color:var(--c-t)}
+.badge{position:absolute;top:12px;left:12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;background:rgba(11,14,19,.82);border:1px solid var(--line);padding:4px 9px;border-radius:6px;color:var(--signal)}
+@media (max-width:960px){.feat,.feat.big{grid-column:span 3}}
+@media (max-width:620px){.featured{grid-template-columns:1fr}.feat,.feat.big{grid-column:auto}}
+
+/* filters + grid */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{font-family:var(--f-mono);font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.filters button:hover{color:var(--fg)}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.filters .sep{width:1px;background:var(--line);margin:4px 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--dim);transform:translateY(-2px)}
+.card img{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;background:var(--surface-2)}
+.card .ph{aspect-ratio:16/9;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:22px;padding:12px;text-align:center;color:rgba(255,255,255,.9)}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:15px;font-weight:700;font-family:var(--f-body)}
+.card .plat{font-family:var(--f-mono);font-size:11.5px;color:var(--dim);letter-spacing:.05em;text-transform:uppercase}
+.card .chips{margin-top:auto}
+.empty{color:var(--muted);padding:30px 0}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:980px){.team{grid-template-columns:1fr}}
+.member{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0;position:relative;overflow:hidden}
+.member::after{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--mc)}
+.m-top{display:flex;gap:14px;align-items:center}
+.m-top .face{width:58px;height:58px;font-size:18px;border:0;background:var(--mc)}
+.m-top h3{font-size:19px}
+.m-role{color:var(--mc);font-family:var(--f-mono);font-size:12.5px;margin-top:4px}
+.m-sum{color:var(--muted);font-size:15px}
+.m-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.m-kpis div{background:var(--surface-2);border-radius:10px;padding:10px;min-width:0}
+.m-kpis b{display:block;font-family:var(--f-mono);font-size:16px;font-variant-numeric:tabular-nums}
+.m-kpis span{font-size:11px;color:var(--muted);line-height:1.3;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:4px 9px;border-radius:6px;background:var(--surface-2);color:#c5cdd9;border:1px solid var(--line)}
+details.cv{border-top:1px solid var(--line);padding-top:14px}
+details.cv summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.cv summary::-webkit-details-marker{display:none}
+details.cv summary::after{content:"+";font-family:var(--f-mono);color:var(--mc);font-size:18px}
+details.cv[open] summary::after{content:"−"}
+.timeline{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:16px}
+.timeline li{padding-left:16px;border-left:2px solid var(--line);position:relative}
+.timeline li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--mc)}
+.timeline .when{font-family:var(--f-mono);font-size:11.5px;color:var(--dim)}
+.timeline .what{font-weight:700;font-size:14.5px}
+.timeline ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px;display:flex;flex-direction:column;gap:4px}
+.edu{font-size:13.5px;color:var(--muted);margin-top:14px}
+.edu b{color:var(--fg)}
+.m-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.m-links a{font-size:13px;text-decoration:none;padding:7px 12px;border-radius:8px;border:1px solid var(--line);font-weight:600}
+.m-links a:hover{border-color:var(--mc);color:var(--mc)}
+
+/* capabilities */
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cap{background:var(--bg);padding:26px 24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.cap .k{font-family:var(--f-mono);font-size:12px;color:var(--signal)}
+.cap h3{font-family:var(--f-body);font-size:18px;font-weight:700}
+.cap p{color:var(--muted);font-size:14.5px}
+@media (max-width:880px){.caps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.caps{grid-template-columns:1fr}}
+
+/* studios */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding-block:22px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .row{display:flex;gap:48px;width:max-content;animation:slide 50s linear infinite}
+.marquee:hover .row{animation-play-state:paused}
+.marquee span{font-family:var(--f-display);font-weight:700;font-size:clamp(18px,2.2vw,26px);color:var(--dim);white-space:nowrap}
+.marquee span.brand{color:#c5cdd9}
+@keyframes slide{to{transform:translateX(-50%)}}
+.legend{display:flex;gap:18px;color:var(--muted);font-size:13px;margin-top:14px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* contact */
+.contact{margin-top:96px;background:var(--surface);border-top:1px solid var(--line)}
+.contact .wrap{padding-block:80px 48px}
+.contact h2{font-size:clamp(30px,4.4vw,56px);font-weight:800;max-width:16ch}
+.contact h2 .hl{color:var(--signal)}
+.contact .lede{color:var(--muted);margin-top:16px;max-width:54ch}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+@media (max-width:860px){.cgrid{grid-template-columns:1fr}}
+.ccard{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg);display:flex;flex-direction:column;gap:10px;min-width:0}
+.ccard .who{display:flex;align-items:center;gap:10px;font-weight:700}
+.ccard .face{width:32px;height:32px;font-size:11px;border:0}
+.addr{display:flex;align-items:center;gap:8px;background:var(--surface-2);border-radius:8px;padding:8px 8px 8px 12px;font-family:var(--f-mono);font-size:13px;min-width:0}
+.addr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;user-select:all;min-width:0}
+.addr button{flex:none;font-family:var(--f-mono);font-size:11px;background:var(--line);color:var(--fg);border:0;border-radius:6px;padding:6px 9px;cursor:pointer}
+.addr button:hover{background:var(--dim)}
+.ccard a.li{font-size:13px;color:var(--muted);text-decoration:none}
+.ccard a.li:hover{color:var(--fg)}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--dim);font-size:13px;font-family:var(--f-mono)}
+
+/* modal */
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--fg);padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 40px);overflow:auto}
+dialog::backdrop{background:rgba(4,6,9,.78);backdrop-filter:blur(4px)}
+.dlg-hero{position:relative}
+.dlg-hero img,.dlg-hero .ph{width:100%;aspect-ratio:16/9;object-fit:cover;display:grid;place-items:center;font-family:var(--f-display);font-size:34px;font-weight:800}
+.dlg-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(11,14,19,.85);color:var(--fg);font-size:20px;cursor:pointer;line-height:1}
+.dlg-body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:18px}
+.dlg-body h3{font-size:clamp(22px,3vw,30px)}
+.dlg-body .desc{color:#c5cdd9}
+.dlg-kpis{display:flex;flex-wrap:wrap;gap:10px}
+.dlg-kpis div{background:var(--surface-2);border-radius:10px;padding:10px 14px}
+.dlg-kpis b{display:block;font-family:var(--f-mono);font-size:17px;font-variant-numeric:tabular-nums}
+.dlg-kpis span{font-size:11px;color:var(--muted);font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
+.dlg-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:620px){.dlg-cols{grid-template-columns:1fr}}
+.dlg-cols h4{margin:0 0 8px;font-size:12px;font-family:var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dlg-cols ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;color:#c5cdd9}
+.dlg-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Lagless Studio home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#ffb547"/><path d="M6 19h4l2.5-8 3 12 2.5-8h6" fill="none" stroke="#1a1206" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      LAGLESS
+    </a>
+    <div class="navlinks">
+      <a href="#games">Games</a>
+      <a href="#team">Team</a>
+      <a href="#build">What we build</a>
+      <a class="cta" href="#contact">Work with us</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Roblox gameplay engineering studio</div>
+      <h1>Games that hold <span class="hl">60 fps</span> at 73,000 players.</h1>
+      <p class="lede">We are three senior gameplay engineers with 25+ combined years shipping multiplayer games on Roblox and Unity. Our work spans Greedy Growers, Anime Last Stand, Baddies and branded worlds for Google, the Olympics and the Premier League.</p>
+      <div class="actions">
+        <a class="btn primary" href="#games">See our games</a>
+        <a class="btn" href="#team">Meet the team</a>
+      </div>
+      <div class="trio">
+        <div class="faces">
+          <div class="face" style="background:var(--c-j)">JA</div>
+          <div class="face" style="background:var(--c-s)">SJ</div>
+          <div class="face" style="background:var(--c-t)">TK</div>
+        </div>
+        Jibran, Salman and Taimoor &middot; Lahore, Pakistan &middot; Remote-first
+      </div>
+    </div>
+    <div class="profiler" aria-label="Decorative frame-time graph">
+      <div class="prof-head">
+        <span>MicroProfiler &middot; server tick</span>
+        <span class="live"><i></i>LIVE</span>
+      </div>
+      <canvas id="frames" aria-hidden="true"></canvas>
+      <div class="prof-stats">
+        <div><b id="ft">16.4ms</b><span>frame</span></div>
+        <div><b id="ccu">73,000</b><span>peak ccu</span></div>
+        <div><b>0</b><span>dropped</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="wrap">
+    <div class="stat"><b>3.6B+</b><span>visits on games we've built for</span></div>
+    <div class="stat"><b>73K</b><span>peak concurrent players</span></div>
+    <div class="stat"><b>25+</b><span>combined years in games</span></div>
+    <div class="stat"><b>30+</b><span>shipped titles and live events</span></div>
+  </div>
+</div>
+
+<main>
+  <section id="games">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Headline games</div>
+          <h2>Live games with real player counts.</h2>
+        </div>
+        <p>Visit counts and ratings come from Roblox at the time of writing. Click any game for what we built on it.</p>
+      </div>
+      <div class="featured" id="featured"></div>
+    </div>
+  </section>
+
+  <section id="all">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Full portfolio</div>
+          <h2>Everything we've shipped.</h2>
+        </div>
+        <p>Roblox experiences, branded worlds, and mobile titles from Unity. Filter by team member or platform.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">The team</div>
+          <h2>Three leads, one codebase.</h2>
+        </div>
+        <p>We have crossed paths at Gamefam, Dubit, Suit Up Games and Super League. Now we ship together.</p>
+      </div>
+      <div class="team" id="teamGrid"></div>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">What we build</div>
+          <h2>The systems behind a game that lasts.</h2>
+        </div>
+        <p>We own the whole gameplay stack, from the first prototype to the weekly update that keeps a game on the front page.</p>
+      </div>
+      <div class="caps">
+        <div class="cap"><span class="k">server / client</span><h3>Multiplayer systems</h3><p>Client-server architecture, replication, lobbies, matchmaking and data persistence that survive 70K+ concurrent players.</p></div>
+        <div class="cap"><span class="k">live-ops</span><h3>Events and weekly updates</h3><p>Seasons, quests, limited-time events, raids and the tooling that lets a team ship content every week without breaking saves.</p></div>
+        <div class="cap"><span class="k">economy</span><h3>Monetization and progression</h3><p>Game passes, developer products, UGC, pets, gacha and upgrade loops, balanced and wired to analytics.</p></div>
+        <div class="cap"><span class="k">microprofiler</span><h3>Performance</h3><p>CPU, memory and frame-rate work for mobile players, using MicroProfiler and Script Profiler to find the real bottleneck.</p></div>
+        <div class="cap"><span class="k">combat / tower defense</span><h3>Core gameplay</h3><p>Combat, gun and vehicle mechanics, tower defense, tycoons, obbies and simulators, built to feel good on every input.</p></div>
+        <div class="cap"><span class="k">rojo / git</span><h3>Tooling and UI</h3><p>Rojo and Git workflows, CI pipelines, Fusion and Roact interfaces, and editor tools that speed up the whole team.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="studios" style="padding-top:96px">
+    <div class="wrap">
+      <div class="eyebrow">Studios and brands we've shipped with</div>
+    </div>
+    <div class="marquee" style="margin-top:22px">
+      <div class="row" id="marquee"></div>
+    </div>
+    <div class="wrap">
+      <div class="legend"><span><i style="background:#c5cdd9"></i>Brand</span><span><i style="background:var(--dim)"></i>Studio</span></div>
+    </div>
+  </section>
+</main>
+
+<div class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2 style="margin-top:14px">Have a game that needs to <span class="hl">scale</span>?</h2>
+    <p class="lede">We take on full game builds, live-ops support and performance rescues. Reach any of us directly.</p>
+    <div class="cgrid" id="contactGrid"></div>
+    <footer>
+      <span>Lagless Studio &middot; Roblox &amp; Unity gameplay engineering</span>
+      <span>Frame budget: 16.67ms</span>
+    </footer>
+  </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+
+<script>
+const TEAM = {
+  j:{name:"Muhammad Jibran Ali",short:"Jibran",init:"JA",color:"var(--c-j)",
+     role:"Lead Gameplay Engineer",
+     sum:"10+ years building and scaling multiplayer games on Roblox and Unity. Led Greedy Growers to 73,000 peak CCU and 100M+ visits within four months of launch.",
+     kpis:[["10+","years"],["73K","peak CCU"],["100M+","visits, one game"]],
+     tags:["Luau","C# / Unity","C++ / Unreal","Live-ops tooling","Analytics","Monetization","Tech leadership","Agile"],
+     jobs:[
+       ["Jan 2026 – Present","Lead Gameplay Engineer · Denis Entertainment",["Led Greedy Growers: 73K peak CCU, 100M+ visits, 97% rating within four months","Contributed to 100 Waves Later: 55M+ visits, 98% rating","Set the technical roadmap and shortened release cycles","Architected core gameplay, live-ops tooling and analytics pipelines"]],
+       ["Apr 2025 – Dec 2025","Senior Gameplay Engineer · Sawhorse Productions",["Led a live multiplayer Roblox experience, owning technical direction and delivery","Built gameplay systems, live-ops tooling and analytics"]],
+       ["Apr 2024 – Apr 2025","Senior Gameplay Engineer · Super League",["Led engineering for Olympic World and Google's Be Internet Awesome","Kept live services stable through high-traffic events"]],
+       ["Jun 2023 – Apr 2024","Lead Gameplay Engineer · Suit Up Games",["Built core systems, event systems and live-ops tools","Improved QA and deployment processes"]],
+       ["Jul 2022 – Apr 2023","Lead Gameplay Engineer · Dubit",["Led Roblox development for branded experiences including NASCAR"]],
+       ["Dec 2020 – Jun 2022","Senior Gameplay Engineer · Gamefam",["Built gameplay systems and monetization for high-traffic Roblox titles","Delivered live events and large-scale experiences"]]
+     ],
+     edu:[["MS Computer Science","LUMS"],["BS Computer Science","FAST-NU"]],
+     email:"jibranali1994@gmail.com",linkedin:"https://www.linkedin.com/in/jibranali1994/"},
+  s:{name:"Salman Javed",short:"Salman",init:"SJ",color:"var(--c-s)",
+     role:"Senior Gameplay Programmer",
+     sum:"8 years crafting games in Roblox and Unity3D, from branded Roblox worlds to Unity mobile hits and NFT games. Loves dissecting game design and systems.",
+     kpis:[["8","years"],["15+","shipped titles"],["2","engines"]],
+     tags:["Lua / Luau","C#","C++","Roblox","Unity3D","Blender","Fusion","Roact","Rojo","CI/CD"],
+     jobs:[
+       ["Nov 2025 – May 2026","Senior Gameplay Programmer · Karta",["Quest system, progression and core loop for Beat Festival","Built the BeatMaker, jam sessions and Beat Gallery","Obby runs, quests and UGC for Premier League Dribble Dash","LiveOps support for Planet Hugo and Twice"]],
+       ["May 2024 – May 2025","Senior Gameplay Programmer · Super League",["Mini-games, progression and lobbies for Google Be Internet Awesome","Building systems and FTUE for Avid Creator Planet","Golf mechanics, quests and UGC for the USGA Popup Experience"]],
+       ["Mar 2023 – Nov 2023","Senior Gameplay Programmer · Suit Up Games",["Pet shop, hatching and customization for Littlest Pet Shop","Achievements and daily rewards with Fusion UI"]],
+       ["Oct 2022 – Feb 2023","Gameplay Programmer · Dubit",["Economy, shop and obby features for NCT 127 World, Roact UI"]],
+       ["Sep 2019 – Jul 2022","Gameplay Programmer · Gamefam",["Shooting, weapon and vehicle systems for Polybattle, plus console controls","Platforming, economy and progression for Sonic Speed Simulator"]],
+       ["Aug 2018 – Oct 2022","Gameplay Programmer · Tintash",["Unity titles including Genopets, Nail Salon, Novi and Gamerize","Multiplayer netcode, CI/CD pipelines and procedural island generation","Cloud rendering pipeline for NFT marketplace media"]]
+     ],
+     edu:[["Masters in Computer Science","LUMS, 2018"],["Bachelors in Software Engineering","PUCIT, 2016"]],
+     email:"salmanjaved5050@gmail.com",linkedin:"https://www.linkedin.com/in/salmanjaved5050/",site:"https://salmanjaved5050.github.io/gamedev-portfolio/"},
+  t:{name:"Muhammad Taimoor Khan",short:"Taimoor",init:"TK",color:"var(--c-t)",
+     role:"Senior Roblox Developer",
+     sum:"7+ years building gameplay systems, multiplayer experiences and live-service content. Specialist in Luau, client-server architecture and performance work for high-concurrency games.",
+     kpis:[["7+","years"],["3B+","visits on his games"],["12K","peak CCU, Baddies"]],
+     tags:["Luau","Client-server","RemoteEvents","Data persistence","Rojo","MicroProfiler","Script Profiler","Replion","Trove","TopbarPlus"],
+     jobs:[
+       ["7+ years","Roblox Developer · Studio and contract projects",["Worked with DoBig Studios, Boss Studios, Kuzu Gaming and Joesefez Inc.","Built gameplay controllers, combat, animations, minigames and multiplayer systems","Diagnosed client CPU, memory and frame-rate bottlenecks","Live updates, code reviews and production deployments"]],
+       ["Selected work","Highlights",["Catch and Tame: pet catching, roaming and mobile optimization","Anime Last Stand and Universal Tower Defense: tower mechanics and macro replay","Baddies: weekly live-service updates at ~12K CCU","Sonic Speed Simulator at Gamefam: physics gameplay and backend"]]
+     ],
+     edu:[["BS Computer Science","Forman Christian College"]],
+     email:"taimoorislam6@gmail.com",linkedin:""}
+};
+
+const RBX = id => "https://www.roblox.com/games/" + id;
+const P = [
+  // Jibran
+  {id:"gg",name:"Greedy Growers",img:"img/greedy-growers.webp",who:["j"],plat:"roblox",feat:"big",tag:"Led development",
+   kpis:[["106M+","visits"],["73K","peak CCU"],["97%","rating"]],url:RBX(74102906764176),
+   desc:"A Roblox tycoon simulation where players grow, harvest and expand. Passed 100 million visits and peaked at 73,000 concurrent players within four months of launch.",
+   features:["Tycoon growth and harvest loop","Live-ops events and limited-time content","Progression and monetization tuned with analytics"],
+   work:["Led development and set the technical roadmap","Architected core gameplay systems","Built live-ops tooling and analytics pipelines","Ran sprint planning and shortened release cycles"]},
+  {id:"wl",name:"100 Waves Later",img:"img/100-waves-later.webp",who:["j"],plat:"roblox",feat:"big",tag:"Co-op survival",
+   kpis:[["60M+","visits"],["3K","peak CCU"],["98%","rating"]],url:RBX(92371631484540),
+   desc:"A co-op zombie survival game where squads hold out through 100 escalating waves.",
+   features:["Co-op wave survival","Escalating enemy waves and upgrades","Team play with friends"],
+   work:["Contributed gameplay systems","Supported live-ops and release cadence"]},
+  // Taimoor
+  {id:"bd",name:"Baddies",img:"img/baddies.webp",who:["t"],plat:"roblox",feat:"small",tag:"Live service",
+   kpis:[["1.9B+","visits"],["12K","peak CCU"]],url:RBX(11158043705),
+   desc:"A social combat experience with weekly content drops and a large, active player base.",
+   features:["Weekly live-service updates","Social combat gameplay"],
+   work:["Contributed to weekly live-service updates at around 12,000 peak CCU","Gameplay development, debugging and production updates"]},
+  {id:"als",name:"Anime Last Stand",img:"img/anime-last-stand.webp",who:["t"],plat:"roblox",feat:"small",tag:"Tower defense",
+   kpis:[["1B+","visits"],["95%","rating"]],url:RBX(12886143095),
+   desc:"An anime tower defense game with unit collection, upgrades and challenge modes.",
+   features:["Anime tower units","Wave-based tower defense","Macro recording and playback"],
+   work:["Developed tower mechanics","Built macro recording and playback systems that automate gameplay actions"]},
+  {id:"ct",name:"Catch and Tame",img:"img/catch-and-tame.webp",who:["t"],plat:"roblox",feat:"small",tag:"Pet collecting",
+   kpis:[["470M+","visits"],["98%","rating"]],url:RBX(96645548064314),
+   desc:"A pet catching and taming game where creatures roam the world and players collect them.",
+   features:["Pet catching","Roaming pet AI","Mobile-friendly performance"],
+   work:["Developed pet-catching mechanics and pet roaming systems","Optimized client memory, frame rate and replication for mobile players"]},
+  {id:"mc",name:"Miami Crime RP",img:"img/miami-crime-rp.webp",who:["t"],plat:"roblox",tag:"Roleplay",
+   kpis:[["5.7M+","visits"]],url:RBX(122947932880352),
+   desc:"A cops-and-criminals roleplay city with vehicles, NPCs and guns.",
+   features:["Police and criminal careers","Vehicles and city navigation","NPCs and gun mechanics"],
+   work:["Developed NPC systems and gun mechanics","Built police and criminal onboarding, vehicle tutorials and navigation guidance","Investigated data persistence and server reliability issues"]},
+  {id:"utd",name:"Universal Tower Defense",img:"img/utd.webp",who:["t"],plat:"roblox",url:RBX(133410800847665),
+   desc:"A tower defense game built around collecting units and clearing stages.",
+   features:["Tower defense stages","Unit collection"],work:["Built macro recording and replay systems for tower-defense gameplay"]},
+  {id:"rr",name:"Re:Rangers X",img:"img/re-rangers.webp",who:["t"],plat:"roblox",url:RBX(111446873000464),
+   desc:"An anime action game with a broad set of gameplay features and systems.",
+   features:["Anime action gameplay"],work:["Frontend and backend development","Optimized game performance","Developed and maintained a range of gameplay systems"]},
+  {id:"cs",name:"The Chainsmokers Concert",who:["t"],plat:"event",grad:["#3a1d5c","#ff7aa2"],
+   desc:"A live concert event on Roblox for The Chainsmokers.",features:["Live music event"],work:["Event development and support"]},
+  // Shared + Salman
+  {id:"sonic",name:"Sonic Speed Simulator",img:"img/sonic.webp",who:["s","t"],plat:"roblox",feat:"small",tag:"Gamefam",
+   url:RBX(9049840490),
+   desc:"A simulator based on Sonic the Hedgehog. Players run open worlds at high speed, race, and dash through sky rings.",
+   features:["Events and races","Trails, mounts, boosts and game passes","Speed, power and multiplier upgrades"],
+   work:["Salman: platforming, game passes, economy and progression","Taimoor: physics-based mechanics, backend and frontend gameplay"]},
+  {id:"google",name:"Google Be Internet Awesome World",img:"img/google.webp",who:["j","s"],plat:"roblox",tag:"Google",
+   url:RBX(17756790122),
+   desc:"A learning adventure that teaches players how to stay safe online through mini-games.",
+   features:["Mini-games with learning goals","Player progression and pets","Online safety lessons"],
+   work:["Jibran: led engineering at Super League","Salman: mini-games, progression, lobbies and the front-end/back-end pipeline"]},
+  {id:"olympic",name:"Olympic World",img:"img/olympic-world.webp",who:["j","s"],plat:"roblox",tag:"Olympics",
+   url:RBX(16017695597),
+   desc:"A sports experience of Olympic mini-games where players compete to become Olympic Champions.",
+   features:["Discus, smash ball and competitive events","Premium store with UGC and game passes","Olympic history and theatre"],
+   work:["Jibran: led engineering and kept the live service stable","Salman: endless-runner obby, discus minigame, store, achievements and minimap"]},
+  {id:"aa",name:"Anime Apocalypse",img:"img/anime-apocalypse.webp",who:["s"],plat:"roblox",url:RBX(140409475718339),
+   desc:"A fast anime dungeon hack-and-slash zombie game with waves, raids and unique game modes.",
+   features:["Wave-based dungeon runs and raids","Pets, traits and cosmetics","Seasons, quests, guilds and leaderboards"],
+   work:["Optimized performance across the experience","New game modes, raids, bundles, pets and cosmetics","Bug fixing across gameplay and content"]},
+  {id:"dd",name:"Premier League Dribble Dash",img:"img/dribble-dash.webp",who:["s"],plat:"roblox",tag:"Premier League",url:RBX(109361054253806),
+   desc:"A Premier League experience built around fast football action and competitive obby runs.",
+   features:["Solo and party obby runs","Shop boost items","Daily and weekly quests, premium UGC"],
+   work:["Obby runs and goal kick gameplay","Shop boosts, quests, UGC and daily login rewards"]},
+  {id:"bf",name:"Beat Festival",img:"img/beat-festival.webp",who:["s"],plat:"roblox",url:RBX(131975748086068),
+   desc:"A music experience where players create, layer, share and rate beats in jam sessions.",
+   features:["Real-time BeatMaker","Collaborative jam sessions","Community Beat Gallery"],
+   work:["Quest system, progression and core loop","BeatMaker for real-time composition","Jam sessions, rating and the Beat Gallery"]},
+  {id:"lps",name:"Littlest Pet Shop",img:"img/lps.webp",who:["s"],plat:"roblox",url:RBX(15536298749),
+   desc:"A pet collection experience with famous pets, quirky traits and tricks.",
+   features:["Pet collection and activities","Accessories and vehicles","Exclusive pets"],
+   work:["Pet shop, hatching and customization","Fast travel and pet integration pipeline","Achievements, daily rewards and Fusion UI"]},
+  {id:"avid",name:"Avid Creator Planet",img:"img/avid.webp",who:["s"],plat:"roblox",url:RBX(17080517697),
+   desc:"A team-based educational experience that teaches engineering through building challenges.",
+   features:["Building challenges and lessons","Companion bots","Player endorsements"],
+   work:["Block building systems and challenges","Endorsements, shop customization and FTUE"]},
+  {id:"nct",name:"NCT 127 World",img:"img/nct.webp",who:["s"],plat:"roblox",tag:"K-pop",url:RBX(12113006580),
+   desc:"A world built for the NCT 127 k-pop band and its fans, with concerts and obbies.",
+   features:["Fan-light obbies","Exclusive NCT 127 items","Member photocards"],
+   work:["Economy, shop, accessory customization and obby features","Roact front-end"]},
+  {id:"poly",name:"Polybattle",img:"img/polybattle.webp",who:["s"],plat:"roblox",url:RBX(4716045691),
+   desc:"A team-based first-person shooter with planes, tanks and armored vehicles.",
+   features:["Large weapon arsenal","Aircraft and armored vehicles","Classes and customization"],
+   work:["Core shooting mechanics and weapon systems","Planes, tanks and vehicle mechanics","Console controls"]},
+  {id:"nascar",name:"NASCAR on Roblox",who:["j"],plat:"roblox",tag:"NASCAR",grad:["#1d2a4a","#ffb547"],
+   desc:"A branded NASCAR racing experience delivered at Dubit.",features:["Branded racing experience"],work:["Jibran: led Roblox development and the cross-functional team"]},
+  {id:"geno",name:"Genopets",img:"img/genopets.webp",who:["s"],plat:"mobile",url:"https://play.google.com/store/apps/details?id=me.genopets.mobile",store:"Google Play",
+   desc:"A move-to-earn mobile game that mixes Tamagotchi-style nurturing with evolving and battling.",
+   features:["Steps earn energy","Pet evolution and battles"],work:["Procedural island generation that evolves with progression","Cloud pipeline for NFT media at mint time"]},
+  {id:"gam",name:"Gamerize Dictionary",img:"img/gamerize.webp",who:["s"],plat:"mobile",url:"https://play.google.com/store/apps/details?id=app.gamerize.gamerize",store:"Google Play",
+   desc:"An educational app for Japanese students that pairs graded vocabulary learning with kingdom building.",
+   features:["Reading, writing, speaking and listening","Kingdom building"],work:["Progression, battle mechanics and front-end interfaces"]},
+  {id:"soul",name:"Soulside Wonderland",img:"img/soulside.webp",who:["s"],plat:"mobile",url:"https://play.google.com/store/apps/details?id=com.soulside.app",store:"Google Play",
+   desc:"A social metaverse for building and sharing 3D spaces with art and music.",
+   features:["Create and share 3D spaces","Visit and remix other members' worlds"],work:["Unity gameplay and multiplayer features"]},
+  {id:"nail",name:"Nail Salon 3D",img:"img/nail-salon.webp",who:["s"],plat:"mobile",url:"https://apps.apple.com/us/app/nail-salon-3d/id1523081624",store:"App Store",
+   desc:"A hit hyper-casual game made with Lion Studios about polishing and decorating nails.",
+   features:["Nail polishing and decoration","VIP client services"],work:["Core architecture and gameplay mechanics"]},
+  {id:"novi",name:"Novi",img:"img/novi.webp",who:["s"],plat:"mobile",url:"https://play.google.com/store/apps/details?id=com.tintash.novi",store:"Google Play",
+   desc:"A tile-matching puzzle game built on visual intelligence, with a large set of levels.",
+   features:["Tile matching","Hundreds of levels"],work:["Player progression tracking and leaderboard"]}
+];
+
+const FEATURED = ["gg","wl","bd","als","ct","sonic"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const chips = who => `<div class="chips">${who.map(k=>`<span class="chip ${k}">${TEAM[k].short}</span>`).join("")}</div>`;
+const platLabel = p => ({roblox:"Roblox",mobile:"Unity · Mobile",event:"Roblox · Live event"}[p]);
+const thumb = (p,cls="") => p.img
+  ? `<img class="${cls}" src="${p.img}" alt="${esc(p.name)} key art" loading="lazy">`
+  : `<div class="ph ${cls}" style="background:linear-gradient(135deg,${p.grad[0]},${p.grad[1]})">${esc(p.name)}</div>`;
+
+// featured
+$("#featured").innerHTML = FEATURED.map(id=>{
+  const p = P.find(x=>x.id===id);
+  return `<button class="feat ${p.feat==="big"?"big":""}" data-id="${p.id}">
+    ${thumb(p,"shot")}${p.tag?`<span class="badge">${esc(p.tag)}</span>`:""}
+    <div class="body"><h3>${esc(p.name)}</h3>
+    ${p.kpis?`<div class="meta">${p.kpis.map(k=>`<span><b>${k[0]}</b> ${k[1]}</span>`).join("")}</div>`:""}
+    <div class="foot">${chips(p.who)}<span class="mono" style="font-size:12px;color:var(--muted)">Details →</span></div></div>
+  </button>`;
+}).join("");
+
+// filters
+const FILTERS = [["all","All"],["j","Jibran"],["s","Salman"],["t","Taimoor"],"|",["roblox","Roblox"],["mobile","Mobile"]];
+let who = "all", plat = "any";
+$("#filters").innerHTML = FILTERS.map(f=> f==="|" ? `<span class="sep" aria-hidden="true"></span>` :
+  `<button data-f="${f[0]}" aria-pressed="${f[0]==="all"}">${f[1]}</button>`).join("");
+$("#filters").addEventListener("click",e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const f = b.dataset.f;
+  if(f==="roblox"||f==="mobile"){ plat = plat===f ? "any" : f; }
+  else { who = f; }
+  document.querySelectorAll("#filters button").forEach(x=>{
+    const v=x.dataset.f; x.setAttribute("aria-pressed", String(v===who || v===plat));
+  });
+  renderGrid();
+});
+function renderGrid(){
+  const list = P.filter(p => (who==="all"||p.who.includes(who)) && (plat==="any" || (plat==="mobile"?p.plat==="mobile":p.plat!=="mobile")));
+  $("#grid").innerHTML = list.length ? list.map(p=>`<button class="card" data-id="${p.id}">
+    ${thumb(p)}<div class="body"><span class="plat">${platLabel(p.plat)}</span><h3>${esc(p.name)}</h3>${chips(p.who)}</div></button>`).join("")
+    : `<p class="empty">No projects match that filter.</p>`;
+}
+renderGrid();
+
+// team
+$("#teamGrid").innerHTML = Object.entries(TEAM).map(([k,m])=>`
+  <article class="member" style="--mc:${m.color}">
+    <div class="m-top"><div class="face">${m.init}</div><div><h3>${esc(m.name)}</h3><div class="m-role">${esc(m.role)}</div></div></div>
+    <p class="m-sum">${esc(m.sum)}</p>
+    <div class="m-kpis">${m.kpis.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>
+    <div class="tags">${m.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <details class="cv"><summary>Experience and education</summary>
+      <ul class="timeline">${m.jobs.map(j=>`<li><div class="when">${j[0]}</div><div class="what">${esc(j[1])}</div><ul>${j[2].map(b=>`<li>${esc(b)}</li>`).join("")}</ul></li>`).join("")}</ul>
+      <div class="edu">${m.edu.map(e=>`<div><b>${esc(e[0])}</b> · ${esc(e[1])}</div>`).join("")}</div>
+    </details>
+    <div class="m-links">
+      <a href="#all" data-who="${k}">View ${m.short}'s games</a>
+      ${m.linkedin?`<a href="${m.linkedin}" target="_blank" rel="noopener">LinkedIn</a>`:""}
+      ${m.site?`<a href="${m.site}" target="_blank" rel="noopener">Personal site</a>`:""}
+    </div>
+  </article>`).join("");
+$("#teamGrid").addEventListener("click",e=>{
+  const a = e.target.closest("a[data-who]"); if(!a) return;
+  document.querySelector(`#filters button[data-f="${a.dataset.who}"]`).click();
+});
+
+// contact
+$("#contactGrid").innerHTML = Object.values(TEAM).map(m=>`
+  <div class="ccard"><div class="who"><div class="face" style="background:${m.color}">${m.init}</div>${esc(m.name)}</div>
+  ${m.email?`<div class="addr"><span>${m.email}</span><button type="button" data-copy="${m.email}">Copy</button></div>`
+           :`<div class="addr"><span style="color:var(--muted)">Email coming soon</span></div>`}
+  ${m.linkedin?`<a class="li" href="${m.linkedin}" target="_blank" rel="noopener">LinkedIn profile →</a>`:`<span class="li" style="font-size:13px;color:var(--dim)">${esc(m.role)}</span>`}
+  </div>`).join("");
+$("#contactGrid").addEventListener("click",e=>{
+  const b = e.target.closest("button[data-copy]"); if(!b) return;
+  const done = ()=>{ b.textContent="Copied"; setTimeout(()=>b.textContent="Copy",1400); };
+  const pick = ()=>{ const r=document.createRange(); r.selectNodeContents(b.previousElementSibling); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent="Selected"; };
+  try{ navigator.clipboard.writeText(b.dataset.copy).then(done,pick); }catch(_){ pick(); }
+});
+
+// studios marquee
+const STUDIOS = [["Google",1],["Gamefam",0],["Olympics",1],["Super League",0],["Premier League",1],["Dubit",0],["NASCAR",1],["Suit Up Games",0],["Sonic the Hedgehog",1],["Sawhorse Productions",0],["Littlest Pet Shop",1],["Karta",0],["NCT 127",1],["Denis Entertainment",0],["The Chainsmokers",1],["Tintash",0],["Lion Studios",1],["DoBig Studios",0],["Boss Studios",0],["Kuzu Gaming",0]];
+const row = STUDIOS.map(s=>`<span class="${s[1]?"brand":""}">${esc(s[0])}</span>`).join("");
+$("#marquee").innerHTML = row + row.replace(/<span/g,'<span aria-hidden="true"');
+
+// project dialog
+const dlg = $("#dlg");
+function openProject(id){
+  const p = P.find(x=>x.id===id); if(!p) return;
+  dlg.innerHTML = `<div class="dlg-hero">${thumb(p)}<button class="dlg-close" aria-label="Close" data-close>×</button></div>
+  <div class="dlg-body">
+    <div><div class="plat mono" style="font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase">${platLabel(p.plat)}</div>
+    <h3 id="dlgTitle" style="margin-top:6px">${esc(p.name)}</h3></div>
+    <p class="desc">${esc(p.desc)}</p>
+    ${p.kpis?`<div class="dlg-kpis">${p.kpis.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}</div>`:""}
+    <div class="dlg-cols">
+      <div><h4>Features</h4><ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>
+      <div><h4>What we built</h4><ul>${p.work.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>
+    </div>
+    <div class="dlg-foot">${chips(p.who)}
+      ${p.url?`<a class="btn primary" href="${p.url}" target="_blank" rel="noopener">${p.plat==="mobile"?"Open on "+p.store:"Play on Roblox"} ↗</a>`:""}
+    </div>
+  </div>`;
+  dlg.showModal();
+}
+document.addEventListener("click",e=>{
+  const c = e.target.closest(".feat,.card"); if(c) openProject(c.dataset.id);
+  if(e.target.closest("[data-close]") || e.target===dlg) dlg.close();
+});
+
+// frame-time graph
+const cv = $("#frames"), ctx = cv.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let bars = Array.from({length:64},()=>9+Math.random()*5);
+function size(){ const r=cv.getBoundingClientRect(), d=devicePixelRatio||1; cv.width=r.width*d; cv.height=r.height*d; ctx.setTransform(d,0,0,d,0,0); }
+function draw(){
+  const w=cv.clientWidth, h=cv.clientHeight, max=24, y16=h-(16.67/max)*h;
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle="#232c3a"; ctx.lineWidth=1;
+  for(const v of [8,16.67]){ const y=h-(v/max)*h; ctx.beginPath(); ctx.setLineDash(v===8?[2,4]:[]); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+  ctx.setLineDash([]);
+  ctx.fillStyle="#5d6779"; ctx.font="11px JetBrains Mono, monospace"; ctx.fillText("16.67ms · 60 fps budget", 6, y16-6);
+  const bw = w/bars.length;
+  bars.forEach((v,i)=>{
+    const bh=(v/max)*h; const x=i*bw;
+    ctx.fillStyle = v>15 ? "#ffb547" : "#4fe0a2";
+    ctx.globalAlpha = .35 + .65*(i/bars.length);
+    ctx.fillRect(x+1,h-bh,Math.max(1,bw-2),bh);
+  });
+  ctx.globalAlpha=1;
+}
+size(); draw();
+addEventListener("resize",()=>{size();draw();});
+if(!reduce){
+  setInterval(()=>{
+    const spike = Math.random()<.06;
+    const v = spike ? 14+Math.random()*2.4 : 8.5+Math.random()*5;
+    bars.push(v); bars.shift(); draw();
+    $("#ft").textContent = v.toFixed(1)+"ms";
+  },260);
+}
+</script>
+
+</body>
+</html>
