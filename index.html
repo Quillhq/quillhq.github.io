@@ -282,7 +282,7 @@ dialog::backdrop{background:rgba(4,6,9,.78);backdrop-filter:blur(4px)}
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow">Headline games</div>
+          <div class="eyebrow">Games we've worked on</div>
           <h2>Live games with real player counts.</h2>
         </div>
         <p>Visit counts and ratings come from Roblox at the time of writing. Click any game for what we built on it.</p>
@@ -295,10 +295,10 @@ dialog::backdrop{background:rgba(4,6,9,.78);backdrop-filter:blur(4px)}
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow">Full portfolio</div>
-          <h2>Everything we've shipped.</h2>
+          <div class="eyebrow">Full list</div>
+          <h2>More games we've worked on.</h2>
         </div>
-        <p>Roblox experiences, branded worlds, and mobile titles from Unity. Filter by team member or platform.</p>
+        <p>Roblox experiences, branded worlds, and mobile titles from Unity. Filter by platform. All games belong to their studios and publishers.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
       <div class="grid" id="grid"></div>
@@ -402,7 +402,7 @@ const TEAM = {
   t:{name:"Muhammad Taimoor Khan",short:"Taimoor",init:"TK",color:"var(--c-t)",
      role:"Senior Roblox Developer",
      sum:"7+ years building gameplay systems, multiplayer experiences and live-service content. Specialist in Luau, client-server architecture and performance work for high-concurrency games.",
-     kpis:[["7+","years"],["3B+","visits on his games"],["12K","peak CCU, Baddies"]],
+     kpis:[["7+","years"],["3B+","visits across games"],["12K","peak CCU, Baddies"]],
      tags:["Luau","Client-server","RemoteEvents","Data persistence","Rojo","MicroProfiler","Script Profiler","Replion","Trove","TopbarPlus"],
      jobs:[
        ["7+ years","Roblox Developer · Studio and contract projects",["Worked with DoBig Studios, Boss Studios, Kuzu Gaming and Joesefez Inc.","Built gameplay controllers, combat, animations, minigames and multiplayer systems","Diagnosed client CPU, memory and frame-rate bottlenecks","Live updates, code reviews and production deployments"]],
@@ -415,7 +415,7 @@ const TEAM = {
 const RBX = id => "https://www.roblox.com/games/" + id;
 const P = [
   // Jibran
-  {id:"gg",name:"Greedy Growers",img:"img/greedy-growers.webp",who:["j"],plat:"roblox",feat:"big",tag:"Led development",
+  {id:"gg",name:"Greedy Growers",img:"img/greedy-growers.webp",who:["j"],plat:"roblox",feat:"big",tag:"Tycoon",
    kpis:[["106M+","visits"],["73K","peak CCU"],["97%","rating"]],url:RBX(74102906764176),
    desc:"A Roblox tycoon simulation where players grow, harvest and expand. Passed 100 million visits and peaked at 73,000 concurrent players within four months of launch.",
    features:["Tycoon growth and harvest loop","Live-ops events and limited-time content","Progression and monetization tuned with analytics"],
@@ -459,17 +459,17 @@ const P = [
    url:RBX(9049840490),
    desc:"A simulator based on Sonic the Hedgehog. Players run open worlds at high speed, race, and dash through sky rings.",
    features:["Events and races","Trails, mounts, boosts and game passes","Speed, power and multiplier upgrades"],
-   work:["Salman: platforming, game passes, economy and progression","Taimoor: physics-based mechanics, backend and frontend gameplay"]},
+   work:["Platforming, game passes, economy and progression","Physics-based mechanics, backend and frontend gameplay"]},
   {id:"google",name:"Google Be Internet Awesome World",img:"img/google.webp",who:["j","s"],plat:"roblox",tag:"Google",
    url:RBX(17756790122),
    desc:"A learning adventure that teaches players how to stay safe online through mini-games.",
    features:["Mini-games with learning goals","Player progression and pets","Online safety lessons"],
-   work:["Jibran: led engineering at Super League","Salman: mini-games, progression, lobbies and the front-end/back-end pipeline"]},
+   work:["Engineering leadership for the live experience","Mini-games, progression, lobbies and the front-end/back-end pipeline"]},
   {id:"olympic",name:"Olympic World",img:"img/olympic-world.webp",who:["j","s"],plat:"roblox",tag:"Olympics",
    url:RBX(16017695597),
    desc:"A sports experience of Olympic mini-games where players compete to become Olympic Champions.",
    features:["Discus, smash ball and competitive events","Premium store with UGC and game passes","Olympic history and theatre"],
-   work:["Jibran: led engineering and kept the live service stable","Salman: endless-runner obby, discus minigame, store, achievements and minimap"]},
+   work:["Engineering leadership and live-service stability","Endless-runner obby, discus minigame, store, achievements and minimap"]},
   {id:"aa",name:"Anime Apocalypse",img:"img/anime-apocalypse.webp",who:["s"],plat:"roblox",url:RBX(140409475718339),
    desc:"A fast anime dungeon hack-and-slash zombie game with waves, raids and unique game modes.",
    features:["Wave-based dungeon runs and raids","Pets, traits and cosmetics","Seasons, quests, guilds and leaderboards"],
@@ -501,9 +501,9 @@ const P = [
   {id:"shopheroes",name:"Shop Heroes",who:["j"],plat:"mobile",tag:"Cloudcade",grad:["#4a2a12","#ffb547"],
    desc:"An award-winning crafting and shop-management RPG by Cloudcade. Players run a fantasy item shop, craft gear, send heroes on quests and team up with other shopkeepers in cities, playable across web, iOS, Android and Steam.",
    features:["Crafting and shop management","Hero quests for rare materials","Player cities and guild play","Cross-platform progress"],
-   work:["Jibran: team lead during production","Jibran: led live-ops after launch, shipping events and content updates"]},
+   work:["Team lead during production","Led live-ops after launch, shipping events and content updates"]},
   {id:"nascar",name:"NASCAR on Roblox",who:["j"],plat:"roblox",tag:"NASCAR",grad:["#1d2a4a","#ffb547"],
-   desc:"A branded NASCAR racing experience delivered at Dubit.",features:["Branded racing experience"],work:["Jibran: led Roblox development and the cross-functional team"]},
+   desc:"A branded NASCAR racing experience delivered at Dubit.",features:["Branded racing experience"],work:["Led Roblox development and the cross-functional team"]},
   {id:"geno",name:"Genopets",img:"img/genopets.webp",who:["s"],plat:"mobile",url:"https://play.google.com/store/apps/details?id=me.genopets.mobile",store:"Google Play",
    desc:"A move-to-earn mobile game that mixes Tamagotchi-style nurturing with evolving and battling.",
    features:["Steps earn energy","Pet evolution and battles"],work:["Procedural island generation that evolves with progression","Cloud pipeline for NFT media at mint time"]},
@@ -537,29 +537,24 @@ $("#featured").innerHTML = FEATURED.map(id=>{
     ${thumb(p,"shot")}${p.tag?`<span class="badge">${esc(p.tag)}</span>`:""}
     <div class="body"><h3>${esc(p.name)}</h3>
     ${p.kpis?`<div class="meta">${p.kpis.map(k=>`<span><b>${k[0]}</b> ${k[1]}</span>`).join("")}</div>`:""}
-    <div class="foot">${chips(p.who)}<span class="mono" style="font-size:12px;color:var(--muted)">Details →</span></div></div>
+    <div class="foot"><span class="mono" style="font-size:12px;color:var(--muted)">${platLabel(p.plat)}</span><span class="mono" style="font-size:12px;color:var(--muted)">Details →</span></div></div>
   </button>`;
 }).join("");
 
 // filters
-const FILTERS = [["all","All"],["j","Jibran"],["s","Salman"],["t","Taimoor"],"|",["roblox","Roblox"],["mobile","Mobile"]];
-let who = "all", plat = "any";
-$("#filters").innerHTML = FILTERS.map(f=> f==="|" ? `<span class="sep" aria-hidden="true"></span>` :
-  `<button data-f="${f[0]}" aria-pressed="${f[0]==="all"}">${f[1]}</button>`).join("");
+const FILTERS = [["any","All"],["roblox","Roblox"],["mobile","Mobile"]];
+let plat = "any";
+$("#filters").innerHTML = FILTERS.map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]==="any"}">${f[1]}</button>`).join("");
 $("#filters").addEventListener("click",e=>{
   const b = e.target.closest("button"); if(!b) return;
-  const f = b.dataset.f;
-  if(f==="roblox"||f==="mobile"){ plat = plat===f ? "any" : f; }
-  else { who = f; }
-  document.querySelectorAll("#filters button").forEach(x=>{
-    const v=x.dataset.f; x.setAttribute("aria-pressed", String(v===who || v===plat));
-  });
+  plat = b.dataset.f;
+  document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed", String(x.dataset.f===plat)));
   renderGrid();
 });
 function renderGrid(){
-  const list = P.filter(p => (who==="all"||p.who.includes(who)) && (plat==="any" || (plat==="mobile"?p.plat==="mobile":p.plat!=="mobile")));
+  const list = P.filter(p => plat==="any" || (plat==="mobile"?p.plat==="mobile":p.plat!=="mobile"));
   $("#grid").innerHTML = list.length ? list.map(p=>`<button class="card" data-id="${p.id}">
-    ${thumb(p)}<div class="body"><span class="plat">${platLabel(p.plat)}</span><h3>${esc(p.name)}</h3>${chips(p.who)}</div></button>`).join("")
+    ${thumb(p)}<div class="body"><span class="plat">${platLabel(p.plat)}</span><h3>${esc(p.name)}</h3></div></button>`).join("")
     : `<p class="empty">No projects match that filter.</p>`;
 }
 renderGrid();
@@ -576,15 +571,10 @@ $("#teamGrid").innerHTML = Object.entries(TEAM).map(([k,m])=>`
       <div class="edu">${m.edu.map(e=>`<div><b>${esc(e[0])}</b> · ${esc(e[1])}</div>`).join("")}</div>
     </details>
     <div class="m-links">
-      <a href="#all" data-who="${k}">View ${m.short}'s games</a>
       ${m.linkedin?`<a href="${m.linkedin}" target="_blank" rel="noopener">LinkedIn</a>`:""}
       ${m.site?`<a href="${m.site}" target="_blank" rel="noopener">Personal site</a>`:""}
     </div>
   </article>`).join("");
-$("#teamGrid").addEventListener("click",e=>{
-  const a = e.target.closest("a[data-who]"); if(!a) return;
-  document.querySelector(`#filters button[data-f="${a.dataset.who}"]`).click();
-});
 
 // contact
 $("#contactGrid").innerHTML = Object.values(TEAM).map(m=>`
@@ -617,9 +607,9 @@ function openProject(id){
     ${p.kpis?`<div class="dlg-kpis">${p.kpis.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}</div>`:""}
     <div class="dlg-cols">
       <div><h4>Features</h4><ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>
-      <div><h4>What we built</h4><ul>${p.work.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>
+      <div><h4>Our contribution</h4><ul>${p.work.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>
     </div>
-    <div class="dlg-foot">${chips(p.who)}
+    <div class="dlg-foot"><span class="mono" style="font-size:12px;color:var(--dim)">Game owned by its studio and publisher</span>
       ${p.url?`<a class="btn primary" href="${p.url}" target="_blank" rel="noopener">${p.plat==="mobile"?"Open on "+p.store:"Play on Roblox"} ↗</a>`:""}
     </div>
   </div>`;
