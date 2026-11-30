@@ -97,39 +97,53 @@ section{padding-block:96px 0}
 .sec-head h2{font-size:clamp(32px,4.6vw,58px);font-weight:600;letter-spacing:-.04em;margin-top:14px;max-width:20ch}
 .sec-head p{color:var(--muted);max-width:46ch}
 
-/* featured */
-.featured{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
-.feat{grid-column:span 2;position:relative;border-radius:var(--r);overflow:hidden;background:var(--surface);border:1px solid var(--line);text-align:left;cursor:pointer;padding:0;color:inherit;font:inherit;display:flex;flex-direction:column}
-.feat.big{grid-column:span 3}
-.feat .shot{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;background:var(--surface-2);transition:transform .5s ease}
-.feat:hover .shot{transform:scale(1.04)}
-.feat .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.feat h3{font-size:21px;font-weight:600}
-.feat .meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-family:var(--f-mono);font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.feat .meta b{color:var(--fg);font-weight:600}
-.feat .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
+/* featured: image-led bento, Greedy Growers as the spotlight */
+.featured{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;gap:16px}
+.feat{position:relative;border-radius:18px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);text-align:left;cursor:pointer;padding:0;color:#fff;font:inherit;isolation:isolate;transition:border-color .25s,transform .25s}
+.feat:hover{border-color:rgba(255,181,71,.55);transform:translateY(-3px)}
+.feat.spot{grid-column:span 2;grid-row:span 2}
+.feat .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
+.feat:hover .shot{transform:scale(1.05)}
+.feat::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,10,14,0) 30%,rgba(8,10,14,.6) 62%,rgba(8,10,14,.95) 100%)}
+.feat .body{position:absolute;left:0;right:0;bottom:0;padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px}
+.feat .tagline{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--signal)}
+.feat h3{font-size:22px;font-weight:600;color:#fff}
+.feat.spot h3{font-size:clamp(28px,3vw,40px)}
+.feat .nums{display:flex;flex-wrap:wrap;gap:6px 22px}
+.feat .nums b{display:block;font-family:var(--f-display);font-size:20px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff;line-height:1.1}
+.feat.spot .nums b{font-size:clamp(26px,2.6vw,36px)}
+.feat .nums span{font-size:12px;color:rgba(255,255,255,.7)}
+.feat .go{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(8,10,14,.7);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:15px;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s}
+.feat:hover .go,.feat:focus-visible .go{opacity:1;transform:none}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font-family:var(--f-mono);font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
 .chip.j{color:var(--c-j)}.chip.s{color:var(--c-s)}.chip.t{color:var(--c-t)}
-.badge{position:absolute;top:12px;left:12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;background:rgba(11,14,19,.82);border:1px solid var(--line);padding:4px 9px;border-radius:6px;color:var(--signal)}
-@media (max-width:960px){.feat{grid-column:span 3}.feat.big{grid-column:span 6}.feat:last-child{grid-column:span 6}}
-@media (max-width:620px){.featured{grid-template-columns:1fr}.feat,.feat.big{grid-column:auto}}
+@media (max-width:960px){.featured{grid-template-columns:1fr 1fr;grid-auto-rows:230px}.feat.spot{grid-column:span 2;grid-row:span 2}}
+@media (max-width:560px){.featured{grid-template-columns:1fr;grid-auto-rows:240px}.feat.spot{grid-column:auto;grid-row:span 1}}
 
-/* filters + grid */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.filters button{font-family:var(--f-mono);font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
-.filters button:hover{color:var(--fg)}
+/* full list: toolbar, sortable grid, show more */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font-family:var(--f-body);font-size:14px;font-weight:500;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.filters button:hover{color:var(--fg);border-color:var(--dim)}
 .filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.filters .sep{width:1px;background:var(--line);margin:4px 6px}
+.filters button i{font-style:normal;font-family:var(--f-mono);font-size:12px;opacity:.6}
+.sortbox{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.sortbox select{font:500 14px var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--dim);transform:translateY(-2px)}
-.card img{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;background:var(--surface-2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--dim);transform:translateY(-3px)}
+.card .pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--surface-2)}
+.card .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .pic img{transform:scale(1.05)}
 .card .ph{aspect-ratio:16/9;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:22px;padding:12px;text-align:center;color:rgba(255,255,255,.9)}
-.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h3{font-size:16px;font-weight:600;font-family:var(--f-display);letter-spacing:-.02em}
+.card .pill{position:absolute;left:10px;top:10px;font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:rgba(8,10,14,.78);color:var(--signal);border:1px solid rgba(255,181,71,.3)}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:17px;font-weight:600;font-family:var(--f-display);letter-spacing:-.02em}
 .card .plat{font-family:var(--f-mono);font-size:11.5px;color:var(--dim);letter-spacing:.05em;text-transform:uppercase}
-.card .chips{margin-top:auto}
+.card .stats{margin-top:auto;padding-top:8px;display:flex;gap:14px;font-family:var(--f-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card .stats b{color:var(--fg);font-weight:600}
+.more-wrap{display:flex;justify-content:center;margin-top:28px}
 .empty{color:var(--muted);padding:30px 0}
 
 /* team */
@@ -290,9 +304,9 @@ dialog::backdrop{background:rgba(4,6,9,.78);backdrop-filter:blur(4px)}
       <div class="sec-head">
         <div>
           <div class="eyebrow">Games we've worked on</div>
-          <h2>Live games with real player counts.</h2>
+          <h2>Our biggest live games.</h2>
         </div>
-        <p>Visit counts and ratings come from Roblox at the time of writing. Click any game for what we built on it.</p>
+        <p>Player numbers come from Roblox, November 2026. Open any game to see what we built on it.</p>
       </div>
       <div class="featured" id="featured"></div>
     </div>
@@ -303,12 +317,16 @@ dialog::backdrop{background:rgba(4,6,9,.78);backdrop-filter:blur(4px)}
       <div class="sec-head">
         <div>
           <div class="eyebrow">Full list</div>
-          <h2>More games we've worked on.</h2>
+          <h2>Every game we've worked on.</h2>
         </div>
-        <p>Roblox experiences, branded worlds, and mobile titles from Unity. Filter by platform. All games belong to their studios and publishers.</p>
+        <p>Roblox experiences, branded worlds for global brands, and mobile titles from Unity. All games belong to their studios and publishers.</p>
       </div>
-      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="Filter games"></div>
+        <label class="sortbox" for="sort">Sort by <select id="sort"><option value="visits">Most visited</option><option value="az">Name A–Z</option></select></label>
+      </div>
       <div class="grid" id="grid"></div>
+      <div class="more-wrap"><button class="btn" id="more" type="button">Show all</button></div>
     </div>
   </section>
 
@@ -580,31 +598,57 @@ const thumb = (p,cls="") => p.img
   : `<div class="ph ${cls}" style="background:linear-gradient(135deg,${p.grad[0]},${p.grad[1]})">${esc(p.name)}</div>`;
 
 // featured
-$("#featured").innerHTML = FEATURED.map(id=>{
+const FEAT_TAG = {gg:"Tycoon · Led development",wl:"Co-op survival",bd:"Live service",als:"Tower defense",ct:"Pet collecting"};
+$("#featured").innerHTML = FEATURED.map((id,i)=>{
   const p = P.find(x=>x.id===id);
-  return `<button class="feat ${p.feat==="big"?"big":""}" data-id="${p.id}">
-    ${thumb(p,"shot")}${p.tag?`<span class="badge">${esc(p.tag)}</span>`:""}
-    <div class="body"><h3>${esc(p.name)}</h3>
-    ${p.kpis?`<div class="meta">${p.kpis.map(k=>`<span><b>${k[0]}</b> ${k[1]}</span>`).join("")}</div>`:""}
-    <div class="foot"><span class="mono" style="font-size:12px;color:var(--muted)">${platLabel(p.plat)}</span><span class="mono" style="font-size:12px;color:var(--muted)">Details →</span></div></div>
+  return `<button class="feat${i===0?" spot":""}" data-id="${p.id}" aria-label="${esc(p.name)} details">
+    <img class="shot" src="${p.img}" alt="" loading="${i<2?"eager":"lazy"}">
+    <span class="go" aria-hidden="true">↗</span>
+    <div class="body">
+      <span class="tagline">${esc(FEAT_TAG[id]||p.tag||"")}</span>
+      <h3>${esc(p.name)}</h3>
+      ${p.kpis?`<div class="nums">${p.kpis.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}</div>`:""}
+    </div>
   </button>`;
 }).join("");
 
-// filters
-const FILTERS = [["any","All"],["roblox","Roblox"],["mobile","Mobile"]];
-let plat = "any";
-$("#filters").innerHTML = FILTERS.map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]==="any"}">${f[1]}</button>`).join("");
+// full list
+const BRANDED = new Set(["google","olympic","nascar","dnb","sunsilk","festival","goldn","shortcake","heman","lps","nct","sonic","dd","cs","avid"]);
+const toNum = v => { const m = String(v).match(/([\d.]+)\s*([KMB])?/i); if(!m) return 0; return parseFloat(m[1]) * ({K:1e3,M:1e6,B:1e9}[(m[2]||"").toUpperCase()]||1); };
+const visitsOf = p => { const k = (p.kpis||[]).find(x=>/visits/.test(x[1])); return k ? toNum(k[0]) : 0; };
+const ratingOf = p => { const k = (p.kpis||[]).find(x=>/rating/.test(x[1])); return k ? k[0] : ""; };
+const REST = P.filter(p => !FEATURED.includes(p.id));
+const FILTERS = [
+  ["any","All", () => true],
+  ["roblox","Roblox", p => p.plat!=="mobile"],
+  ["brand","Branded", p => BRANDED.has(p.id)],
+  ["mobile","Mobile", p => p.plat==="mobile"]
+];
+let cat = "any", sortBy = "visits", expanded = false;
+const LIMIT = 12;
+$("#filters").innerHTML = FILTERS.map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${f[0]==="any"}">${f[1]} <i>${REST.filter(f[2]).length}</i></button>`).join("");
 $("#filters").addEventListener("click",e=>{
   const b = e.target.closest("button"); if(!b) return;
-  plat = b.dataset.f;
-  document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed", String(x.dataset.f===plat)));
+  cat = b.dataset.f; expanded = false;
+  document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed", String(x.dataset.f===cat)));
   renderGrid();
 });
+$("#sort").addEventListener("change",e=>{ sortBy = e.target.value; renderGrid(); });
+$("#more").addEventListener("click",()=>{ expanded = !expanded; renderGrid(); if(!expanded) $("#all").scrollIntoView({behavior:"smooth"}); });
 function renderGrid(){
-  const list = P.filter(p => !FEATURED.includes(p.id)) .filter(p => plat==="any" || (plat==="mobile"?p.plat==="mobile":p.plat!=="mobile"));
-  $("#grid").innerHTML = list.length ? list.map(p=>`<button class="card" data-id="${p.id}">
-    ${thumb(p)}<div class="body"><span class="plat">${platLabel(p.plat)}</span><h3>${esc(p.name)}</h3></div></button>`).join("")
-    : `<p class="empty">No projects match that filter.</p>`;
+  const test = FILTERS.find(f=>f[0]===cat)[2];
+  const list = REST.filter(test).sort(sortBy==="az" ? (a,b)=>a.name.localeCompare(b.name) : (a,b)=>visitsOf(b)-visitsOf(a));
+  const shown = expanded ? list : list.slice(0, LIMIT);
+  $("#grid").innerHTML = shown.length ? shown.map(p=>{
+    const v = (p.kpis||[]).find(x=>/visits/.test(x[1])), r = ratingOf(p);
+    return `<button class="card" data-id="${p.id}">
+      <div class="pic">${thumb(p)}${BRANDED.has(p.id)?`<span class="pill">Branded</span>`:""}</div>
+      <div class="body"><span class="plat">${platLabel(p.plat)}</span><h3>${esc(p.name)}</h3>
+      ${v||r?`<div class="stats">${v?`<span><b>${v[0]}</b> visits</span>`:""}${r?`<span><b>${r}</b> rating</span>`:""}</div>`:""}</div></button>`;
+  }).join("") : `<p class="empty">No games match that filter.</p>`;
+  const btn = $("#more");
+  btn.hidden = list.length <= LIMIT;
+  btn.textContent = expanded ? "Show fewer" : `Show all ${list.length} games`;
 }
 renderGrid();
 
