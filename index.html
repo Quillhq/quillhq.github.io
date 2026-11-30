@@ -385,7 +385,7 @@ const TEAM = {
        ["Apr 2025 – Dec 2025","Senior Gameplay Engineer · Sawhorse Productions",["Led a live multiplayer Roblox experience, owning technical direction and delivery","Built gameplay systems, live-ops tooling and analytics"]],
        ["Apr 2024 – Apr 2025","Senior Gameplay Engineer · Super League",["Led engineering for Olympic World, Google's Be Internet Awesome, Dave & Buster's World and Dungeon Saga","Kept live services stable through high-traffic events"]],
        ["Jun 2023 – Apr 2024","Lead Gameplay Engineer · Suit Up Games",["Built core systems, event systems and live-ops tools","Improved QA and deployment processes"]],
-       ["Jul 2022 – Apr 2023","Lead Gameplay Engineer · Dubit",["Led Roblox development for branded experiences including NASCAR Tycoon"]],
+       ["Jul 2022 – Apr 2023","Lead Gameplay Engineer · Dubit",["Led Roblox development for branded experiences including NASCAR Tycoon and Sunsilk City"]],
        ["Dec 2020 – Jun 2022","Senior Gameplay Engineer · Gamefam",["Built gameplay systems and monetization for Festival Tycoon, Strawberry Shortcake RP and He-Man Combat Simulator","Delivered live events including the 24kGoldn Concert Experience"]],
        ["2018 – 2020","Gameplay Engineer · Cloudcade",["Team lead during production of Shop Heroes, a crafting and shop-management RPG on web, iOS, Android and Steam","Led the team through live-ops after launch, shipping events and content updates"]]
      ],
@@ -519,6 +519,11 @@ const P = [
    desc:"The official NASCAR tycoon on Roblox. Players build a racing empire, earn NASCASH, and build, race and customize their own team and cars.",
    features:["Tycoon building and upgrades","Racing team and car customization","Rebirths with exclusive rewards"],
    work:["Led Roblox development and the cross-functional team at Dubit"]},
+  {id:"sunsilk",name:"Sunsilk City",img:"img/sunsilk-city.webp",who:["j"],plat:"roblox",tag:"Sunsilk",url:RBX(9746160797),
+   kpis:[["65M+","visits"],["86%","rating"]],
+   desc:"Sunsilk City is a branded world of mini-games and avatar customization, with a Hair Care Lab where players build their own business empire and a House of Skills for learning.",
+   features:["Mini-games and avatar customization","Hair Care Lab business tycoon","House of Skills learning"],
+   work:["Led Roblox development and the cross-functional team at Dubit"]},
   {id:"dnb",name:"Dave & Buster's World",img:"img/dave-busters.webp",who:["j"],plat:"roblox",tag:"Dave & Buster's",url:RBX(11434430883),
    kpis:[["6.8M+","visits"],["90%","rating"]],
    desc:"The official Dave & Buster's world on Roblox, with arcade mini-games, a lobby to jump between them and branded rewards.",
@@ -635,7 +640,7 @@ $("#contactGrid").addEventListener("click",e=>{
 });
 
 // studios marquee
-const STUDIOS = [["Google",1],["Gamefam",0],["Olympics",1],["Super League",0],["Premier League",1],["Dubit",0],["NASCAR",1],["Suit Up Games",0],["Sonic the Hedgehog",1],["Sawhorse Productions",0],["Littlest Pet Shop",1],["Karta",0],["NCT 127",1],["Denis Entertainment",0],["The Chainsmokers",1],["Tintash",0],["Cloudcade",0],["Lion Studios",1],["Dave & Buster's",1],["Strawberry Shortcake",1],["24kGoldn",1],["He-Man",1],["DoBig Studios",0],["Boss Studios",0],["Kuzu Gaming",0]];
+const STUDIOS = [["Google",1],["Gamefam",0],["Olympics",1],["Super League",0],["Premier League",1],["Dubit",0],["NASCAR",1],["Suit Up Games",0],["Sonic the Hedgehog",1],["Sawhorse Productions",0],["Littlest Pet Shop",1],["Karta",0],["NCT 127",1],["Denis Entertainment",0],["The Chainsmokers",1],["Tintash",0],["Cloudcade",0],["Lion Studios",1],["Dave & Buster's",1],["Strawberry Shortcake",1],["24kGoldn",1],["He-Man",1],["Sunsilk",1],["DoBig Studios",0],["Boss Studios",0],["Kuzu Gaming",0]];
 const row = STUDIOS.map(s=>`<span class="${s[1]?"brand":""}">${esc(s[0])}</span>`).join("");
 $("#marquee").innerHTML = row + row.replace(/<span/g,'<span aria-hidden="true"');
 
