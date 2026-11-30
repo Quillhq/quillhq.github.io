@@ -484,8 +484,6 @@ const P = [
   {id:"rr",name:"Re:Rangers X",img:"img/re-rangers.webp",who:["t"],plat:"roblox",url:RBX(111446873000464),
    desc:"An anime action game with a broad set of gameplay features and systems.",
    features:["Anime action gameplay"],work:["Frontend and backend development","Optimized game performance","Developed and maintained a range of gameplay systems"]},
-  {id:"cs",name:"The Chainsmokers Concert",who:["t"],plat:"event",grad:["#3a1d5c","#ff7aa2"],
-   desc:"A live concert event on Roblox for The Chainsmokers.",features:["Live music event"],work:["Event development and support"]},
   // Shared + Salman
   {id:"sonic",name:"Sonic Speed Simulator",img:"img/sonic.webp",who:["s","t"],plat:"roblox",feat:"small",tag:"Gamefam",
    url:RBX(9049840490),
@@ -614,7 +612,7 @@ $("#featured").innerHTML = FEATURED.map((id,i)=>{
 }).join("");
 
 // full list
-const BRANDED = new Set(["google","olympic","nascar","dnb","sunsilk","festival","goldn","shortcake","heman","lps","nct","sonic","dd","cs","avid"]);
+const BRANDED = new Set(["google","olympic","nascar","dnb","sunsilk","festival","goldn","shortcake","heman","lps","nct","sonic","dd","avid"]);
 const toNum = v => { const m = String(v).match(/([\d.]+)\s*([KMB])?/i); if(!m) return 0; return parseFloat(m[1]) * ({K:1e3,M:1e6,B:1e9}[(m[2]||"").toUpperCase()]||1); };
 const visitsOf = p => { const k = (p.kpis||[]).find(x=>/visits/.test(x[1])); return k ? toNum(k[0]) : 0; };
 const ratingOf = p => { const k = (p.kpis||[]).find(x=>/rating/.test(x[1])); return k ? k[0] : ""; };
